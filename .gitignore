@@ -1,0 +1,31 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+ENV/
+env/
+
+# Кэш компиляции Python и Pytest
+**/__pycache__/
+.pytest_cache/
+.cache/
+*.pyc
+*.pyo
+*.pyd
+
+# Логи и временные файлы операционной системы
+*.log
+.DS_Store
+Thumbs.db
+
+# Результаты и готовые отчёты Allure
+allure-results/
+allure-report/
+
+# Специфические настройки сред разработки (IDE)
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
