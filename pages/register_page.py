@@ -19,9 +19,7 @@ class RegisterPage(BasePage):
 
     @allure.step('Нажать на кнопку "Зарегистрироваться"')
     def click_register_button(self):
-        
-        element = self.wait_until_element_visibility(RegisterPageLocators.REGISTER_BUTTON)
-        self.driver.execute_script("arguments[0].click();", element)
+        self.click_js(RegisterPageLocators.REGISTER_BUTTON)
       
     @allure.step('Регистрация нового пользователя')
     def register_new_user(self, name, email, password):

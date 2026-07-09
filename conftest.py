@@ -50,8 +50,10 @@ def create_user(driver):
             password=data["password"]
         )
 
-        time.sleep(1.5)
-        WebDriverWait(driver, 20).until(EC.url_contains("/login"))
-        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(AuthLoginLocators.EMAIL_FIELD))
 
+        WebDriverWait(driver, 15).until(
+            EC.visibility_of_element_located(AuthLoginLocators.EMAIL_FIELD),
+            message="Страница авторизации /login не загрузилась после регистрации"
+        )
+       
     yield data

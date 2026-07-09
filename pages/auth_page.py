@@ -1,7 +1,7 @@
 import allure
 from pages.base_page import BasePage
 from locators import AuthLoginLocators, MainPageLocators
-import time
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class AuthUserPage(BasePage):
@@ -25,11 +25,13 @@ class AuthUserPage(BasePage):
 
     @allure.step('Авторизация пользователя {user_email}')
     def login(self, user_email, user_password):
-        time.sleep(5)
-        self.wait_until_element_visibility(AuthLoginLocators.LOGIN_TEXT)
+        
+        self.wait_for_element_to_be_clickable(AuthLoginLocators.EMAIL_FIELD)
         self.set_email_field(user_email)
         self.set_password_field(user_password)
         self.click_login_button()
+
+        self.wait.until(EC.url_changes(self.get_current_url()))
 
     @allure.step('Проверка отображения текста "Вход" на странице авторизации')
     def is_login_text_visible(self):
